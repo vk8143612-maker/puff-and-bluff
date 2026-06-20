@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Puff & Fluff Bakery and Cafe — Jammu's Cozy Bakery & Café</title>
+<meta name="description" content="Puff & Fluff Bakery and Cafe in Sector 11, Jammu. Fresh-baked cakes, pastries, pasta, pizza & more. Rated 4.9 ★ by 97 happy customers." />
+<style>
+  /* ---------- Reset & Base ---------- */
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif;
+    color:#f3f3ff;
+    background:#0a0a1f;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  :root{
+    --purple:#7c3aed;
+    --blue:#2563eb;
+    --cyan:#06b6d4;
+    --pink:#ec4899;
+    --bg:#0a0a1f;
+    --bg-2:#13132d;
+    --text:#f3f3ff;
+    --muted:#a5a5c8;
+  }
+
+  /* ---------- Navbar ---------- */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    backdrop-filter:blur(14px);
+    background:rgba(10,10,31,.6);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .nav-inner{
+    max-width:1200px;margin:0 auto;padding:1rem 1.5rem;
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .logo{
+    font-size:1.4rem;font-weight:800;letter-spacing:.5px;
+    background:linear-gradient(135deg,var(--cyan),var(--purple),var(--pink));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .nav-links{display:flex;gap:2rem;list-style:none}
+  .nav-links a{color:var(--muted);font-weight:500;transition:color .2s}
+  .nav-links a:hover{color:var(--cyan)}
+  .nav-cta{
+    padding:.6rem 1.2rem;border-radius:999px;font-weight:600;
+    background:linear-gradient(135deg,var(--purple),var(--blue));
+    color:#fff;transition:transform .2s, box-shadow .2s;
+    box-shadow:0 8px 24px rgba(124,58,237,.4);
+  }
+  .nav-cta:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(124,58,237,.6)}
+  .menu-toggle{display:none;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;min-height:100vh;
+    display:flex;align-items:center;justify-content:center;
+    padding:8rem 1.5rem 4rem;
+    overflow:hidden;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(124,58,237,.45), transparent 50%),
+      radial-gradient(circle at 80% 30%, rgba(6,182,212,.4), transparent 55%),
+      radial-gradient(circle at 50% 90%, rgba(37,99,235,.45), transparent 50%),
+      linear-gradient(135deg, rgba(10,10,31,.88) 0%, rgba(19,19,45,.92) 100%),
+      url('images/cake-wedding-floral.webp');
+    background-size:cover;
+    background-position:center 30%;
+    background-blend-mode:normal, normal, normal, normal, luminosity;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;z-index:1;
+    background:linear-gradient(180deg, rgba(10,10,31,.55) 0%, rgba(10,10,31,.75) 60%, rgba(10,10,31,.95) 100%);
+  }
+  /* Floating geometric shapes */
+  .shape{position:absolute;z-index:1;border-radius:50%;filter:blur(2px);opacity:.6;animation:float 8s ease-in-out infinite}
+  .shape-1{width:120px;height:120px;background:linear-gradient(135deg,var(--purple),var(--pink));top:15%;left:8%}
+  .shape-2{width:80px;height:80px;background:linear-gradient(135deg,var(--cyan),var(--blue));top:60%;left:12%;animation-delay:-2s}
+  .shape-3{width:160px;height:160px;background:linear-gradient(135deg,var(--blue),var(--purple));top:20%;right:10%;animation-delay:-4s}
+  .shape-4{width:60px;height:60px;background:linear-gradient(135deg,var(--pink),var(--cyan));bottom:15%;right:15%;animation-delay:-6s}
+  .shape-5{width:100px;height:100px;background:linear-gradient(135deg,var(--cyan),var(--purple));bottom:30%;left:45%;animation-delay:-3s;opacity:.35}
+  @keyframes float{
+    0%,100%{transform:translateY(0) rotate(0)}
+    50%{transform:translateY(-30px) rotate(180deg)}
+  }
+  .hero-content{position:relative;z-index:2;max-width:900px;text-align:center}
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:.5rem;
+    padding:.4rem 1rem;border-radius:999px;
+    background:rgba(6,182,212,.15);border:1px solid rgba(6,182,212,.4);
+    color:var(--cyan);font-weight:600;font-size:.85rem;
+    margin-bottom:1.5rem;
+  }
+  .hero h1{
+    font-size:clamp(2.2rem,6vw,4.5rem);
+    font-weight:800;line-height:1.05;margin-bottom:1.2rem;
+    background:linear-gradient(135deg,#fff 0%,#c4b5fd 40%,var(--cyan) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p{
+    font-size:clamp(1rem,1.5vw,1.25rem);
+    color:var(--muted);max-width:640px;margin:0 auto 2.5rem;
+  }
+  .hero-ctas{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:.5rem;
+    padding:1rem 2rem;border-radius:999px;font-weight:600;
+    font-size:1rem;cursor:pointer;border:0;transition:all .25s;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg,var(--purple),var(--blue),var(--cyan));
+    color:#fff;background-size:200% 200%;
+    box-shadow:0 12px 32px rgba(124,58,237,.45);
+  }
+  .btn-primary:hover{background-position:100% 100%;transform:translateY(-3px);box-shadow:0 16px 40px rgba(6,182,212,.5)}
+  .btn-secondary{
+    background:rgba(255,255,255,.08);color:#fff;
+    border:1px solid rgba(255,255,255,.18);
+    backdrop-filter:blur(8px);
+  }
+  .btn-secondary:hover{background:rgba(255,255,255,.15);transform:translateY(-3px)}
+
+  .hero-stats{
+    display:flex;gap:3rem;justify-content:center;flex-wrap:wrap;
+    margin-top:4rem;padding-top:3rem;
+    border-top:1px solid rgba(255,255,255,.08);
+  }
+  .stat-num{
+    font-size:2.2rem;font-weight:800;
+    background:linear-gradient(135deg,var(--cyan),var(--purple));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .stat-label{color:var(--muted);font-size:.9rem;margin-top:.25rem}
+
+  /* ---------- Sections ---------- */
+  section{padding:6rem 1.5rem;position:relative}
+  .container{max-width:1200px;margin:0 auto}
+  .section-title{
+    text-align:center;font-size:clamp(2rem,4vw,3rem);font-weight:800;
+    margin-bottom:1rem;
+    background:linear-gradient(135deg,#fff,var(--cyan));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .section-subtitle{
+    text-align:center;color:var(--muted);max-width:600px;
+    margin:0 auto 4rem;font-size:1.1rem;
+  }
+
+  /* ---------- About ---------- */
+  .about{background:linear-gradient(180deg,var(--bg) 0%,var(--bg-2) 100%)}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+  .about-visual{
+    position:relative;aspect-ratio:1;border-radius:32px;overflow:hidden;
+    background:
+      linear-gradient(135deg, rgba(124,58,237,.5), rgba(6,182,212,.5)),
+      url('images/display-counter.webp') center/cover no-repeat;
+    background-blend-mode:overlay;
+    box-shadow:0 24px 80px rgba(124,58,237,.4);
+  }
+  .about-visual::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg, transparent 50%, rgba(10,10,31,.55) 100%);
+  }
+  .about-text h2{
+    font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:800;margin-bottom:1.5rem;
+    background:linear-gradient(135deg,#fff,var(--pink));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .about-text p{color:var(--muted);margin-bottom:1.2rem;font-size:1.05rem}
+  .about-highlights{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:2rem;
+  }
+  .highlight{
+    padding:1.2rem;border-radius:16px;
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.08);
+  }
+  .highlight-icon{font-size:1.6rem;margin-bottom:.5rem}
+  .highlight-title{font-weight:700;margin-bottom:.25rem}
+  .highlight-desc{color:var(--muted);font-size:.9rem}
+
+  /* ---------- Services ---------- */
+  .services{
+    background:var(--bg);
+    position:relative;
+  }
+  .services::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(circle at 10% 30%, rgba(124,58,237,.2), transparent 40%),
+      radial-gradient(circle at 90% 70%, rgba(6,182,212,.2), transparent 40%);
+  }
+  .services-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:1.5rem;position:relative;z-index:2;
+  }
+  .service-card{
+    padding:2rem;border-radius:24px;
+    background:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+    border:1px solid rgba(255,255,255,.08);
+    backdrop-filter:blur(10px);
+    transition:transform .3s, box-shadow .3s, border-color .3s;
+    position:relative;overflow:hidden;
+  }
+  .service-card::before{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(135deg,transparent,rgba(124,58,237,.1));
+    opacity:0;transition:opacity .3s;
+  }
+  .service-card:hover{
+    transform:translateY(-8px);
+    border-color:rgba(6,182,212,.4);
+    box-shadow:0 20px 60px rgba(124,58,237,.3);
+  }
+  .service-card:hover::before{opacity:1}
+  .service-icon{
+    width:64px;height:64px;border-radius:18px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.8rem;margin-bottom:1.2rem;
+    background:linear-gradient(135deg,var(--purple),var(--blue));
+    box-shadow:0 8px 24px rgba(124,58,237,.4);
+  }
+  .service-card:nth-child(2) .service-icon{background:linear-gradient(135deg,var(--pink),var(--purple))}
+  .service-card:nth-child(3) .service-icon{background:linear-gradient(135deg,var(--cyan),var(--blue))}
+  .service-card:nth-child(4) .service-icon{background:linear-gradient(135deg,var(--blue),var(--pink))}
+  .service-card:nth-child(5) .service-icon{background:linear-gradient(135deg,var(--purple),var(--cyan))}
+  .service-card:nth-child(6) .service-icon{background:linear-gradient(135deg,var(--pink),var(--blue))}
+  .service-card h3{font-size:1.3rem;margin-bottom:.6rem;font-weight:700}
+  .service-card p{color:var(--muted);font-size:.95rem}
+
+  /* ---------- Gallery ---------- */
+  .gallery{background:linear-gradient(180deg,var(--bg-2) 0%,var(--bg) 100%);position:relative}
+  .gallery::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(circle at 85% 15%, rgba(236,72,153,.18), transparent 40%),
+      radial-gradient(circle at 15% 85%, rgba(37,99,235,.18), transparent 40%);
+  }
+  .gallery-grid{
+    position:relative;z-index:2;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    grid-auto-rows:200px;
+    gap:1rem;
+  }
+  .gallery-item{
+    position:relative;border-radius:20px;overflow:hidden;
+    border:1px solid rgba(255,255,255,.08);
+    cursor:pointer;
+  }
+  .gallery-item img{
+    width:100%;height:100%;object-fit:cover;
+    transition:transform .5s ease;
+  }
+  .gallery-item:hover img{transform:scale(1.08)}
+  .gallery-item::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg, transparent 50%, rgba(10,10,31,.85) 100%);
+    opacity:0;transition:opacity .3s;
+  }
+  .gallery-item:hover::after{opacity:1}
+  .gallery-caption{
+    position:absolute;left:1rem;bottom:1rem;right:1rem;z-index:2;
+    font-weight:700;font-size:.95rem;color:#fff;
+    opacity:0;transform:translateY(8px);
+    transition:opacity .3s, transform .3s;
+  }
+  .gallery-item:hover .gallery-caption{opacity:1;transform:translateY(0)}
+  .gallery-item.tall{grid-row:span 2}
+  .gallery-item.wide{grid-column:span 2}
+
+  @media(max-width:900px){
+    .gallery-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:180px}
+    .gallery-item.wide{grid-column:span 2}
+  }
+  @media(max-width:480px){
+    .gallery-grid{grid-template-columns:1fr;grid-auto-rows:240px}
+    .gallery-item.wide,.gallery-item.tall{grid-column:span 1;grid-row:span 1}
+  }
+
+  /* ---------- Footer ---------- */
+  footer{
+    padding:3rem 1.5rem 2rem;
+    background:#06061a;
+    border-top:1px solid rgba(255,255,255,.08);
+    text-align:center;
+  }
+  .footer-inner{max-width:1200px;margin:0 auto}
+  .footer-logo{
+    font-size:1.5rem;font-weight:800;margin-bottom:1rem;
+    background:linear-gradient(135deg,var(--cyan),var(--purple),var(--pink));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .footer-info{color:var(--muted);font-size:.95rem;line-height:1.8;margin-bottom:1.5rem}
+  .footer-info a{color:var(--cyan);transition:color .2s}
+  .footer-info a:hover{color:var(--pink)}
+  .footer-copy{color:#555;font-size:.85rem;margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.05)}
+
+  /* ---------- Responsive ---------- */
+  @media(max-width:768px){
+    .nav-links{
+      position:absolute;top:100%;left:0;right:0;
+      flex-direction:column;gap:0;
+      background:rgba(10,10,31,.95);backdrop-filter:blur(14px);
+      padding:1rem 0;
+      transform:translateY(-120%);transition:transform .3s;
+    }
+    .nav-links.open{transform:translateY(0)}
+    .nav-links li{padding:.8rem 1.5rem;width:100%;text-align:center}
+    .menu-toggle{display:block}
+    .nav-cta{display:none}
+    .about-grid{grid-template-columns:1fr;gap:2.5rem}
+    .about-visual{max-width:400px;margin:0 auto}
+    .hero-stats{gap:1.5rem}
+    section{padding:4rem 1.25rem}
+  }
+
+  /* ---------- Animations on Scroll ---------- */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease, transform .8s ease}
+  .reveal.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+  <!-- ========= NAV ========= -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="#" class="logo">🧁 Puff &amp; Fluff</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Menu</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+      <a href="tel:+917006195743" class="nav-cta">Call Now</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+    </div>
+  </nav>
+
+  <!-- ========= HERO ========= -->
+  <header class="hero">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+    <div class="shape shape-4"></div>
+    <div class="shape shape-5"></div>
+
+    <div class="hero-content">
+      <span class="hero-badge">⭐ 4.9 / 5 · Rated by 97 happy customers</span>
+      <h1>Freshly Baked Happiness,<br/>Served Daily in Jammu</h1>
+      <p>From melt-in-your-mouth cakes and pastries to sizzling pizzas and pasta — Puff &amp; Fluff is your cozy neighbourhood bakery &amp; café in Sector 11.</p>
+      <div class="hero-ctas">
+        <a href="#services" class="btn btn-primary">View Our Menu →</a>
+        <a href="tel:+917006195743" class="btn btn-secondary">📞 070061 95743</a>
+      </div>
+
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">4.9★</div>
+          <div class="stat-label">Google Rating</div>
+        </div>
+        <div>
+          <div class="stat-num">97+</div>
+          <div class="stat-label">Happy Reviews</div>
+        </div>
+        <div>
+          <div class="stat-num">₹200-400</div>
+          <div class="stat-label">Per Person</div>
+        </div>
+        <div>
+          <div class="stat-num">Daily</div>
+          <div class="stat-label">Fresh Baked</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========= ABOUT ========= -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-visual reveal"></div>
+        <div class="about-text reveal">
+          <h2>Where Every Bite Feels Like Home</h2>
+          <p>Tucked away in the heart of Guru Nanak Nagar, <strong>Puff &amp; Fluff Bakery and Cafe</strong> has been baking smiles into Jammu's mornings, evenings, and every celebration in between.</p>
+          <p>Our diners love us for our delicious, fresh-baked cakes, pastries, and savoury favourites like pasta and pizza — all served in a cozy, welcoming space by a team that treats every guest like family.</p>
+
+          <div class="about-highlights">
+            <div class="highlight">
+              <div class="highlight-icon">🎂</div>
+              <div class="highlight-title">Fresh Daily</div>
+              <div class="highlight-desc">Cakes and pastries baked from scratch every day</div>
+            </div>
+            <div class="highlight">
+              <div class="highlight-icon">☕</div>
+              <div class="highlight-title">Cozy Vibes</div>
+              <div class="highlight-desc">A warm, welcoming café atmosphere</div>
+            </div>
+            <div class="highlight">
+              <div class="highlight-icon">😊</div>
+              <div class="highlight-title">Polite Staff</div>
+              <div class="highlight-desc">Attentive service guests can't stop praising</div>
+            </div>
+            <div class="highlight">
+              <div class="highlight-icon">💰</div>
+              <div class="highlight-title">Great Value</div>
+              <div class="highlight-desc">Premium quality at ₹200–400 per person</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= SERVICES / MENU ========= -->
+  <section class="services" id="services">
+    <div class="container">
+      <h2 class="section-title reveal">What We Serve</h2>
+      <p class="section-subtitle reveal">A little bit of everything you crave — sweet, savoury, and freshly made.</p>
+
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <div class="service-icon">🎂</div>
+          <h3>Fresh-Baked Cakes</h3>
+          <p>Custom celebration cakes, classic favourites, and showstopping designs for birthdays, anniversaries, and weddings.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">🥐</div>
+          <h3>Pastries &amp; Puffs</h3>
+          <p>Flaky, buttery puffs, croissants, and pastries — the perfect sidekick to your morning chai or evening coffee.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">🍕</div>
+          <h3>Wood-Fired Pizza</h3>
+          <p>Hand-tossed pizzas loaded with fresh toppings and melted cheese — a guest favourite for a reason.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">🍝</div>
+          <h3>Creamy Pasta</h3>
+          <p>Comforting bowls of pasta in rich, flavourful sauces — Italian-inspired classics with a Jammu twist.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">☕</div>
+          <h3>Café Beverages</h3>
+          <p>Hot coffees, refreshing coolers, milkshakes, and more — perfectly paired with anything from our oven.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">🎉</div>
+          <h3>Custom Orders</h3>
+          <p>Planning a party or office event? We bake to order — just give us a call and we'll handle the rest.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= GALLERY ========= -->
+  <section class="gallery" id="gallery">
+    <div class="container">
+      <h2 class="section-title reveal">A Taste of What We Bake</h2>
+      <p class="section-subtitle reveal">Straight from our kitchen and counter — real cakes, real moments, real flavour.</p>
+
+      <div class="gallery-grid">
+        <div class="gallery-item tall reveal">
+          <img src="images/cake-wedding-floral.webp" alt="Two-tier floral wedding anniversary cake" loading="lazy" />
+          <div class="gallery-caption">Wedding &amp; Anniversary Cakes</div>
+        </div>
+        <div class="gallery-item reveal">
+          <img src="images/cake-pink-birthday.webp" alt="Pink butterfly birthday cake" loading="lazy" />
+          <div class="gallery-caption">Birthday Cakes</div>
+        </div>
+        <div class="gallery-item reveal">
+          <img src="images/cake-saffron-pistachio.webp" alt="Saffron pistachio cake" loading="lazy" />
+          <div class="gallery-caption">Saffron Pistachio Cake</div>
+        </div>
+        <div class="gallery-item wide reveal">
+          <img src="images/cafe-interior-balloons.webp" alt="Cozy café interior decorated for a celebration" loading="lazy" />
+          <div class="gallery-caption">Our Cozy Café Space</div>
+        </div>
+        <div class="gallery-item reveal">
+          <img src="images/pasta-alfredo.webp" alt="Creamy pasta with garlic bread" loading="lazy" />
+          <div class="gallery-caption">Creamy Pasta</div>
+        </div>
+        <div class="gallery-item reveal">
+          <img src="images/cake-tiered-blue.webp" alt="Two-tier birthday cake with gold roses" loading="lazy" />
+          <div class="gallery-caption">Custom Tiered Cakes</div>
+        </div>
+        <div class="gallery-item reveal">
+          <img src="images/dessert-chocolate-pistachio.webp" alt="Chocolate pistachio dessert slice" loading="lazy" />
+          <div class="gallery-caption">Signature Desserts</div>
+        </div>
+        <div class="gallery-item wide reveal">
+          <img src="images/display-counter.webp" alt="Bakery display counter with fresh pastries and cakes" loading="lazy" />
+          <div class="gallery-caption">Fresh From the Counter, Every Day</div>
+        </div>
+        <div class="gallery-item reveal">
+          <img src="images/dessert-biscoff.webp" alt="Biscoff dessert plate" loading="lazy" />
+          <div class="gallery-caption">Biscoff Special</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= FOOTER / VISIT ========= -->
+  <footer id="visit">
+    <div class="footer-inner">
+      <div class="footer-logo">🧁 Puff &amp; Fluff Bakery and Cafe</div>
+      <div class="footer-info">
+        📍 Ground floor, 176A, near J&amp;K Bank, Sector 11,<br/>
+        Guru Nanak Nagar, Jammu, J&amp;K 180004<br/><br/>
+        📞 <a href="tel:+917006195743">070061 95743</a> &nbsp;·&nbsp;
+        🕒 Open daily · Closes 12 AM<br/>
+        ⭐ 4.9 / 5 on Google (97 reviews)
+      </div>
+      <div class="hero-ctas" style="justify-content:center">
+        <a href="https://www.google.com/maps/search/?api=1&query=Puff+%26+Fluff+Bakery+and+Cafe+Jammu" target="_blank" rel="noopener" class="btn btn-primary">📍 Get Directions</a>
+        <a href="tel:+917006195743" class="btn btn-secondary">📞 Call Us</a>
+      </div>
+      <div class="footer-copy">© <span id="year"></span> Puff &amp; Fluff Bakery and Cafe · All rights reserved</div>
+    </div>
+  </footer>
+
+<script>
+  // Mobile menu toggle
+  const toggle = document.getElementById('menuToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+  // Year stamp
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Reveal on scroll
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
